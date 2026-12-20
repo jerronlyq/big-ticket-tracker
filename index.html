@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Big Ticket Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏷️</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div>
+        <h1 id="title">Big Ticket Tracker</h1>
+        <p class="subtitle" id="subtitle">Loading from Google Sheets…</p>
+      </div>
+      <div class="top-actions">
+        <a class="btn ghost" id="sheet-link" target="_blank" rel="noopener" hidden>Open sheet ↗</a>
+        <button class="btn ghost" id="settings" type="button" hidden>Change sheet</button>
+        <button class="btn" id="refresh" type="button" hidden>Refresh</button>
+      </div>
+    </header>
+
+    <div id="error" class="error" hidden></div>
+
+    <section id="setup" class="card setup" hidden>
+      <form id="setup-form" autocomplete="off">
+        <h2>Connect your Google Sheet</h2>
+        <p class="card-sub">Your sheet link is saved only in this browser. It isn't part of this website, so other visitors can't see it or your data.</p>
+
+        <label class="field">
+          <span>Sheet link or ID</span>
+          <input id="setup-id" type="text" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/d/…/edit" required />
+        </label>
+        <label class="field">
+          <span>Tab name</span>
+          <input id="setup-tab" type="text" spellcheck="false" />
+        </label>
+        <label class="check">
+          <input id="setup-remember" type="checkbox" checked />
+          <span>Remember on this device <span class="muted">(untick on a shared computer: it's forgotten when you close the tab)</span></span>
+        </label>
+
+        <div id="setup-error" class="error" role="alert" hidden></div>
+
+        <div class="setup-actions">
+          <button class="btn" id="setup-submit" type="submit">Connect</button>
+          <button class="btn ghost" id="setup-cancel" type="button" hidden>Cancel</button>
+          <button class="btn ghost danger" id="setup-forget" type="button" hidden>Forget this sheet</button>
+        </div>
+
+        <details class="setup-help">
+          <summary>Where do I find this?</summary>
+          <ol>
+            <li>Open your Google Sheet and copy the link from the address bar.</li>
+            <li>In the sheet, click <b>Share → General access → Anyone with the link → Viewer</b>. The dashboard needs this to read it.</li>
+            <li>The tab name is shown at the bottom of the sheet (e.g. <i>Big Ticket</i>).</li>
+          </ol>
+        </details>
+      </form>
+    </section>
+
+    <main id="dashboard" hidden>
+    <section class="kpis" id="kpis" aria-label="Summary"></section>
+
+    <section class="charts">
+      <article class="card">
+        <h2>Spend by category</h2>
+        <p class="card-sub">Total purchase price, all items</p>
+        <div id="chart-category" class="chart"></div>
+      </article>
+      <article class="card">
+        <h2>Spend by year</h2>
+        <p class="card-sub">Total purchase price by year bought</p>
+        <div id="chart-year" class="chart"></div>
+      </article>
+      <article class="card wide">
+        <h2>Money recovered on items sold</h2>
+        <p class="card-sub">Sale price as a % of purchase price · <span id="recovery-avg"></span></p>
+        <div id="chart-recovery" class="chart"></div>
+      </article>
+    </section>
+
+    <section class="card items">
+      <div class="items-head">
+        <h2>Items</h2>
+        <div class="filters">
+          <div class="seg" role="group" aria-label="Status" id="status-filter">
+            <button type="button" data-status="all" aria-pressed="true">All</button>
+            <button type="button" data-status="active" aria-pressed="false">Owned</button>
+            <button type="button" data-status="sold" aria-pressed="false">Sold</button>
+          </div>
+          <select id="category-filter" aria-label="Category"></select>
+          <input id="search" type="search" placeholder="Search products…" aria-label="Search products" />
+          <div class="seg" role="group" aria-label="View" id="view-toggle">
+            <button type="button" data-view="table" aria-pressed="true">Table</button>
+            <button type="button" data-view="gallery" aria-pressed="false">Gallery</button>
+          </div>
+        </div>
+      </div>
+      <div id="items-count" class="card-sub"></div>
+      <div id="items"></div>
+    </section>
+    </main>
+
+    <footer class="foot" id="foot"></footer>
+  </div>
+
+  <dialog id="detail" class="detail-dialog"></dialog>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
